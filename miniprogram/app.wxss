@@ -1,0 +1,24 @@
+page {
+  background-color: #f7f7f7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #1f2933;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+  color: #ffffff;
+  border-radius: 24rpx;
+  padding: 20rpx 40rpx;
+  font-size: 30rpx;
+  box-shadow: 0 8rpx 16rpx rgba(58, 123, 213, 0.25);
+}
+
+.primary-button:active {
+  opacity: 0.9;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin: 40rpx 0 20rpx;
+}

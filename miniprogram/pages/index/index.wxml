@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-text">
+      <text class="hero-title">你的周末灵感库</text>
+      <text class="hero-subtitle">探索城市里的体验，和朋友一起度过不一样的48小时。</text>
+    </view>
+    <navigator class="hero-action primary-button" url="/pages/create/create">
+      + 发布活动
+    </navigator>
+  </view>
+
+  <scroll-view class="tag-bar" scroll-x>
+    <view class="tag-list">
+      <block wx:for="{{tagList}}" wx:key="tag" wx:for-item="tag">
+        <view
+          class="tag {{activeTag === tag ? 'tag-active' : ''}}"
+          bindtap="handleTagTap"
+          data-tag="{{tag}}"
+        >
+          {{tag}}
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{loading}}" class="status">加载中...</view>
+  <view wx:if="{{error}}" class="status status-error">{{error}}</view>
+  <view wx:if="{{!loading && events.length === 0 && !error}}" class="status">暂时没有活动，先去发布一个吧～</view>
+
+  <view class="event-list">
+    <block wx:for="{{events}}" wx:key="id" wx:for-item="event">
+      <navigator class="event-card" url="/pages/detail/detail?id={{event.id}}">
+        <view class="event-header">
+          <text class="event-tag" wx:for="{{event.tags}}" wx:key="tag" wx:for-item="tag">#{{tag}}</text>
+        </view>
+        <text class="event-title">{{event.title}}</text>
+        <text class="event-location">📍 {{event.location}}</text>
+        <text class="event-time">🗓 {{event.start_time}} - {{event.end_time}}</text>
+        <text class="event-description">{{event.description}}</text>
+      </navigator>
+    </block>
+  </view>
+</view>

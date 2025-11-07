@@ -1,0 +1,48 @@
+<view class="page detail-page">
+  <view wx:if="{{loading}}" class="status">加载中...</view>
+  <view wx:if="{{error}}" class="status status-error">{{error}}</view>
+  <view wx:if="{{event}}" class="detail-card">
+    <view class="detail-tags">
+      <text class="detail-tag" wx:for="{{event.tags}}" wx:key="tag" wx:for-item="tag">#{{tag}}</text>
+    </view>
+    <text class="detail-title">{{event.title}}</text>
+    <text class="detail-location">📍 {{event.location}}</text>
+    <text class="detail-time">🗓 {{event.start_time}} - {{event.end_time}}</text>
+    <text class="detail-description">{{event.description}}</text>
+
+    <view class="section-title">立即报名</view>
+    <form bindsubmit="handleRegister">
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input
+          class="form-input"
+          placeholder="如何称呼您"
+          value="{{name}}"
+          data-field="name"
+          bindinput="handleInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">联系方式</text>
+        <input
+          class="form-input"
+          placeholder="手机号或微信号"
+          value="{{contact}}"
+          data-field="contact"
+          bindinput="handleInput"
+        />
+      </view>
+      <button
+        class="primary-button"
+        formType="submit"
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+      >
+        提交报名
+      </button>
+    </form>
+
+    <view wx:if="{{successMessage}}" class="success-box">{{successMessage}}</view>
+    <view wx:if="{{event.capacity}}" class="capacity">名额上限：{{event.capacity}} 人，已报名 {{event.registrations.length}} 人</view>
+  </view>
+</view>
