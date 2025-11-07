@@ -1,0 +1,13 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "weekend-planner",
+  "appid": "touristappid",
+  "libVersion": "3.2.0",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram"
+}

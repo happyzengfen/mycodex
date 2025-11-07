@@ -1,0 +1,43 @@
+<view class="page create-page">
+  <view class="form-card">
+    <view class="section-title">活动信息</view>
+    <view class="form-item">
+      <text class="form-label">活动名称</text>
+      <input class="form-input" placeholder="例如：周末城市漫游" value="{{title}}" data-field="title" bindinput="handleInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">集合地点</text>
+      <input class="form-input" placeholder="请输入活动地点" value="{{location}}" data-field="location" bindinput="handleInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">开始时间</text>
+      <input class="form-input" placeholder="2024-08-17T10:00:00" value="{{start_time}}" data-field="start_time" bindinput="handleInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">结束时间</text>
+      <input class="form-input" placeholder="2024-08-17T14:00:00" value="{{end_time}}" data-field="end_time" bindinput="handleInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动亮点</text>
+      <textarea class="form-textarea" placeholder="介绍一下活动内容" value="{{description}}" data-field="description" bindinput="handleInput"></textarea>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">标签（用逗号或空格分隔）</text>
+      <input class="form-input" placeholder="如：运动,疗愈" value="{{tags}}" data-field="tags" bindinput="handleInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">名额上限（选填）</text>
+      <input class="form-input" placeholder="请输入数字" value="{{capacity}}" data-field="capacity" bindinput="handleInput" />
+    </view>
+
+    <button class="primary-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="handleSubmit">
+      发布活动
+    </button>
+  </view>
+</view>
